@@ -18,7 +18,8 @@ html,body{margin:0;background:#fff}
 /* Header */
 .assessment .brand{display:flex;align-items:center;gap:16px;padding:12px 24px;min-height:76px;background:var(--espresso);color:white;font:22px/1.2 var(--title)}
 .assessment .brand img{width:48px;height:48px;flex:none}
-.assessment .brand-name{border-inline-start:1px solid #EBD7B6;padding-inline-start:16px;max-width:270px}
+.assessment .brand-name{border-inline-start:1px solid #EBD7B6;padding-inline-start:16px}
+.assessment .brand-name em{display:block;color:#E2BC8E}
 .assessment .menu-btn{display:none;align-items:center;justify-content:center;width:44px;height:44px;flex:none;background:none;border:1px solid #EBD7B6;border-radius:6px;color:white;cursor:pointer}
 
 /* Layout und Navigation */
@@ -149,6 +150,13 @@ html,body{margin:0;background:#fff}
 .assessment .start-notes li{counter-increment:n;display:grid;grid-template-columns:36px minmax(0,1fr);gap:16px}
 .assessment .start-notes li::before{content:counter(n);display:grid;place-items:center;width:36px;height:36px;border-radius:50%;background:var(--espresso);color:white;font-weight:700}
 .assessment .start-notes h3{margin:4px 0 6px}
+
+.assessment .consent{display:grid;gap:12px}
+.assessment .consent label{display:flex;align-items:center;gap:12px;min-height:44px;font-weight:700;cursor:pointer}
+.assessment .consent input{width:22px;height:22px;flex:none;margin:0;accent-color:var(--espresso)}
+
+.assessment .disclaimer h3{margin:0}
+.assessment .disclaimer p{margin:10px 0 0;max-width:80ch}
 
 /* Fragebogen */
 .assessment .question{padding:0;overflow:clip;scroll-margin-top:16px}
