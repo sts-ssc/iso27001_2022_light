@@ -1,5 +1,6 @@
-import React, { useState } from "react";
+import React, { useEffect, useState } from "react";
 import { brand, gradeCssVars, gradeLevels, gradeOf, gradeOfAvg } from "../lib/reifegrad.mjs";
+import { contact } from "../lib/contact.mjs";
 
 const ICONS = {
   home:<><path d="M3 11 12 4l9 7"/><path d="M5 10v10h14V10M10 20v-6h4v6"/></>,
@@ -106,7 +107,7 @@ export const GradePicker = ({ id, scale, value, onChange }) => (
       {scale.map(c => (
         <label key={c.val} data-grade={c.val} title={c.label+" - "+c.desc}>
           <input className="sr-only" type="radio" name={"rating-"+id} value={c.val} checked={value===c.val} onChange={()=>onChange(c.val)}/>
-          {c.val==="na" ? <>N/A <small>{c.desc}</small></> : <>{c.val}<small>{c.label.replace(/^\d - /,"")}</small></>}
+          {c.val==="na" ? <>N/A<small>{c.desc}</small></> : <>{c.val}<small>{c.label.replace(/^\d - /,"")}</small></>}
         </label>
       ))}
     </div>
@@ -129,15 +130,24 @@ export const Message = ({ type, children, onClose }) => (
 
 const NAV = [["setup","Start","shield"],["audit","Fragebogen","clipboard"],["dashboard","Dashboard","home"],["report","Bericht","chart"]];
 
+export const Contact = () => (
+  <address className="contact"><b>Kontakt</b><span>{contact.name}</span><span>Mobile: <a href={`tel:${contact.tel}`}>{contact.mobile}</a></span><span>E-Mail: <a href={`mailto:${contact.email}`}>{contact.email}</a></span></address>
+);
+
 export function Shell({ view, setView, domains, activeDomain, setActiveDomain, progress, answered, total, loadSession, guardLoad, saveSession, ai, notice, clearNotice, children }) {
   const [menu,setMenu] = useState(false);
+  // Auf dem Smartphone liegt das Menü über dem Inhalt: bei einer Meldung schliessen, damit sie sichtbar ist.
+  const hasNotice = !!notice;
+  useEffect(() => { if(hasNotice) setMenu(false); }, [hasNotice]);
   const go = fn => () => { fn(); setMenu(false); };
   return (
     <div className="assessment" style={gradeCssVars}>
       <header className="brand">
-        <button type="button" className="menu-btn" aria-expanded={menu} aria-controls="nav" aria-label="Menü" onClick={()=>setMenu(!menu)}><Icon name={menu?"close":"menu"}/></button>
-        <img src="/signet.svg" alt=""/>
-        <span className="brand-name">IT-Security &amp; IT-Risk<em>Audit &amp; Advisory</em></span>
+        <div className="brand-left">
+          <button type="button" className="menu-btn" aria-expanded={menu} aria-controls="nav" aria-label="Menü" onClick={()=>setMenu(!menu)}><Icon name={menu?"close":"menu"}/></button>
+          <span className="brand-name">IT-Security &amp; IT-Risk<em>Audit &amp; Advisory</em></span>
+        </div>
+        <span className="brand-title">ISO 27001 <span>Self Assessment</span></span>
       </header>
       <div className="layout">
         <nav id="nav" className={"sidebar"+(menu?" open":"")} aria-label="Hauptnavigation">
@@ -165,11 +175,12 @@ export function Shell({ view, setView, domains, activeDomain, setActiveDomain, p
             <label className="btn block"><Icon name="folder"/>Session laden<input className="sr-only" type="file" accept=".json" onClick={e=>{guardLoad(e);if(e.defaultPrevented)setMenu(false);}} onChange={e=>{loadSession(e);setMenu(false);}}/></label>
             <button type="button" className="btn block" onClick={saveSession}><Icon name="save"/>Session speichern</button>
           </div>
-          {ai&&<div className="side-group">{ai}</div>}
+          {ai&&<div className="side-group" onClick={e=>{if(e.target.closest(".link"))setMenu(false);}}>{ai}</div>}
         </nav>
         <main className="main">
           {notice&&<div style={{marginBottom:24}}><Message type="err" onClose={clearNotice}>{notice}</Message></div>}
           {children}
+          {view!=="report"&&<footer className="contact-foot"><Contact/></footer>}
         </main>
       </div>
     </div>
