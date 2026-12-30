@@ -129,7 +129,7 @@ export const Message = ({ type, children, onClose }) => (
 
 const NAV = [["setup","Start","shield"],["audit","Fragebogen","clipboard"],["dashboard","Dashboard","home"],["report","Bericht","chart"]];
 
-export function Shell({ view, setView, domains, activeDomain, setActiveDomain, progress, answered, total, loadSession, saveSession, ai, notice, clearNotice, children }) {
+export function Shell({ view, setView, domains, activeDomain, setActiveDomain, progress, answered, total, loadSession, guardLoad, saveSession, ai, notice, clearNotice, children }) {
   const [menu,setMenu] = useState(false);
   const go = fn => () => { fn(); setMenu(false); };
   return (
@@ -137,11 +137,11 @@ export function Shell({ view, setView, domains, activeDomain, setActiveDomain, p
       <header className="brand">
         <button type="button" className="menu-btn" aria-expanded={menu} aria-controls="nav" aria-label="Menü" onClick={()=>setMenu(!menu)}><Icon name={menu?"close":"menu"}/></button>
         <img src="/signet.svg" alt=""/>
-        <span className="brand-name">Security, Compliance &amp; Business Excellence</span>
+        <span className="brand-name">IT-Security &amp; IT-Risk<em>Audit &amp; Advisory</em></span>
       </header>
       <div className="layout">
         <nav id="nav" className={"sidebar"+(menu?" open":"")} aria-label="Hauptnavigation">
-          <div className="tool-name"><Icon name="shield"/><div><b>ISO 27001</b><span>Self-Assessment Light</span></div></div>
+          <div className="tool-name"><Icon name="shield"/><div><b>ISO 27001</b><span>Self-Assessment</span></div></div>
           {NAV.map(([v,l,ic]) => (
             <React.Fragment key={v}>
               <button type="button" className="nav-item" aria-current={view===v?"page":undefined} onClick={go(()=>setView(v))}><Icon name={ic}/>{l}</button>
@@ -162,7 +162,7 @@ export function Shell({ view, setView, domains, activeDomain, setActiveDomain, p
             <Progress value={progress} label="Fortschritt gesamt"/>
           </div>
           <div className="side-group">
-            <label className="btn block"><Icon name="folder"/>Session laden<input className="sr-only" type="file" accept=".json" onChange={e=>{loadSession(e);setMenu(false);}}/></label>
+            <label className="btn block"><Icon name="folder"/>Session laden<input className="sr-only" type="file" accept=".json" onClick={e=>{guardLoad(e);if(e.defaultPrevented)setMenu(false);}} onChange={e=>{loadSession(e);setMenu(false);}}/></label>
             <button type="button" className="btn block" onClick={saveSession}><Icon name="save"/>Session speichern</button>
           </div>
           {ai&&<div className="side-group">{ai}</div>}
